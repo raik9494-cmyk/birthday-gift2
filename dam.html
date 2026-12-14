@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday DAMPUK PUK! 🎂</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(
+        135deg,
+        #16002e,
+        #57005e,
+        #b00070,
+        #ff5c8a
+    );
+    color: white;
+    text-align: center;
+}
+
+/* Main container */
+.container {
+    position: relative;
+    min-height: 100vh;
+    padding: 50px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+
+/* Birthday heading */
+h1 {
+    font-size: clamp(38px, 8vw, 75px);
+    color: #fff;
+    text-shadow:
+        0 0 10px #ff8cdb,
+        0 0 25px #ff00aa,
+        0 0 50px #ff0080;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #ff00aa;
+    }
+    to {
+        text-shadow:
+            0 0 20px #fff,
+            0 0 40px #ff00aa,
+            0 0 70px #ff66cc;
+    }
+}
+
+.subtitle {
+    font-size: clamp(18px, 4vw, 27px);
+    margin-top: 15px;
+    color: #ffe3f5;
+}
+
+.name {
+    font-size: clamp(35px, 9vw, 65px);
+    margin: 20px 0;
+    color: #ffe66d;
+    text-shadow: 0 0 20px #ffcc00;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* Cake */
+.cake {
+    font-size: clamp(85px, 18vw, 150px);
+    margin: 15px 0;
+    animation: cake 2s infinite ease-in-out;
+    filter: drop-shadow(0 0 20px #ffccff);
+}
+
+@keyframes cake {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg) scale(1.08); }
+}
+
+/* Message */
+.message {
+    max-width: 600px;
+    font-size: clamp(16px, 3vw, 21px);
+    line-height: 1.7;
+    margin: 15px auto 25px;
+    color: #fff0fa;
+    padding: 0 10px;
+}
+
+/* Button */
+button {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #ffcc00, #ff5c8a);
+    color: #57003d;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff99cc;
+    transition: 0.3s;
+    margin: 8px;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px #fff;
+}
+
+/* Balloons */
+.balloon {
+    position: fixed;
+    bottom: -150px;
+    width: 55px;
+    height: 70px;
+    border-radius: 50%;
+    z-index: 1;
+    animation: floatUp linear infinite;
+    box-shadow: inset -8px -8px 15px #0003;
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 65px;
+    background: #ffffff90;
+    left: 50%;
+    top: 68px;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+    to {
+        transform: translateY(-130vh) rotate(25deg);
+    }
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 10;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(900deg);
+        opacity: 0;
+    }
+}
+
+/* Fireworks */
+.firework {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    z-index: 5;
+    pointer-events: none;
+    animation: explode 1.2s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: translate(0, 0) scale(0.5);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(0);
+        opacity: 0;
+    }
+}
+
+.footer {
+    margin-top: 35px;
+    font-size: 15px;
+    color: #ffd5ef;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 25px;
+    z-index: 2;
+    pointer-events: none;
+    animation: heartFloat 6s linear forwards;
+}
+
+@keyframes heartFloat {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 600px) {
+    .container {
+        padding: 45px 15px;
+    }
+
+    .message {
+        line-height: 1.6;
+    }
+
+    button {
+        padding: 13px 24px;
+        font-size: 15px;
+    }
+
+    .balloon {
+        width: 40px;
+        height: 55px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎉 Happy Birthday PUKPUK🎉</h1>
+
+    <p class="subtitle">
+        Today is your special day!
+    </p>
+
+    <div class="name">
+        Damson GANDU! 💖
+    </div>
+
+    <div class="cake">🎂</div>
+
+    <p class="message">
+        Happy birthday to my son, it's been a long time since we have been friends and it has been a rollercoaster with both great ups and meh!! And i hope it stays the same ahead for the future as well. Hope we get successfull son and achieve our goal of thirst trap bods. Happy birthday once again beta, may you have a great day and success comes your way and you stay the way you are son. Enjoy your day!!!
+
+        <br><br>
+
+        Keep smiling, keep shining and enjoy your special day! 💕
+    </p>
+
+    <button onclick="celebrate()">
+        🎊 Celebrate! 🎊
+    </button>
+
+    <button onclick="toggleMusic()" id="musicBtn">
+        🎵 Play Music
+    </button>
+
+    <div class="footer">
+        Made Just for You!
+    </div>
+
+</div>
+
+<script>
+
+// Random colors
+const colors = [
+    "#ff0055",
+    "#ffcc00",
+    "#00ffff",
+    "#ff66cc",
+    "#00ff99",
+    "#ffffff",
+    "#ff8800",
+    "#aaff00"
+];
+
+// Create balloons
+function createBalloons() {
+    for(let i = 0; i < 18; i++) {
+
+        const balloon = document.createElement("div");
+
+        balloon.className = "balloon";
+
+        balloon.style.left = Math.random() * 100 + "vw";
+
+        balloon.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        balloon.style.animationDuration =
+            (8 + Math.random() * 10) + "s";
+
+        balloon.style.animationDelay =
+            Math.random() * 10 + "s";
+
+        document.body.appendChild(balloon);
+    }
+}
+
+// Confetti generator
+function createConfetti(amount = 100) {
+
+    for(let i = 0; i < amount; i++) {
+
+        const confetti = document.createElement("div");
+
+        confetti.className = "confetti";
+
+        confetti.style.left = Math.random() * 100 + "vw";
+
+        confetti.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        confetti.style.width =
+            (5 + Math.random() * 9) + "px";
+
+        confetti.style.height =
+            (5 + Math.random() * 12) + "px";
+
+        confetti.style.borderRadius =
+            Math.random() > 0.5 ? "50%" : "2px";
+
+        confetti.style.animationDuration =
+            (3 + Math.random() * 4) + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 7500);
+    }
+}
+
+// Fireworks animation
+function fireworks() {
+
+    for(let i = 0; i < 9; i++) {
+
+        const centerX = Math.random() * window.innerWidth;
+        const centerY = Math.random() * window.innerHeight * 0.65;
+
+        for(let j = 0; j < 30; j++) {
+
+            const spark = document.createElement("div");
+
+            spark.className = "firework";
+
+            spark.style.left = centerX + "px";
+            spark.style.top = centerY + "px";
+
+            spark.style.background =
+                colors[Math.floor(Math.random() * colors.length)];
+
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 50 + Math.random() * 120;
+
+            spark.style.setProperty(
+                "--x",
+                Math.cos(angle) * distance + "px"
+            );
+
+            spark.style.setProperty(
+                "--y",
+                Math.sin(angle) * distance + "px"
+            );
+
+            document.body.appendChild(spark);
+
+            setTimeout(() => spark.remove(), 1300);
+        }
+    }
+}
+
+// Floating hearts
+function createHearts() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = ["💖", "💕", "❤️", "💗"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6500);
+}
+
+// Celebrate button
+function celebrate() {
+
+    createConfetti(200);
+    fireworks();
+
+    for(let i = 0; i < 15; i++) {
+        setTimeout(createHearts, i * 150);
+    }
+
+    document.querySelector("h1").innerHTML =
+        "🥳 HAPPY BIRTHDAY!!! 🥳";
+}
+
+// Background celebrations
+createBalloons();
+
+setInterval(() => createConfetti(15), 1500);
+setInterval(fireworks, 4000);
+setInterval(createHearts, 1200);
+
+// Music
+let audioContext;
+let musicPlaying = false;
+let musicTimer;
+
+function toggleMusic() {
+
+    const btn = document.getElementById("musicBtn");
+
+    if(!audioContext) {
+        audioContext = new (
+            window.AudioContext ||
+            window.webkitAudioContext
+        )();
+    }
+
+    if(musicPlaying) {
+
+        clearInterval(musicTimer);
+        musicPlaying = false;
+        btn.innerHTML = "🎵 Play Music";
+
+    } else {
+
+        audioContext.resume();
+        musicPlaying = true;
+        btn.innerHTML = "🔇 Stop Music";
+
+        const notes = [
+            523.25, 523.25, 587.33, 523.25,
+            698.46, 659.25, 523.25, 523.25,
+            587.33, 523.25, 783.99, 698.46
+        ];
+
+        let index = 0;
+
+        function playNote() {
+
+            const oscillator =
+                audioContext.createOscillator();
+
+            const gain = audioContext.createGain();
+
+            oscillator.type = "sine";
+
+            oscillator.frequency.value =
+                notes[index % notes.length];
+
+            gain.gain.setValueAtTime(
+                0.12,
+                audioContext.currentTime
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                audioContext.currentTime + 0.35
+            );
+
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + 0.35);
+
+            index++;
+        }
+
+        playNote();
+        musicTimer = setInterval(playNote, 400);
+    }
+}
+
+</script>
+
+</body>
+</html>
